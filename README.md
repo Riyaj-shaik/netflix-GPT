@@ -1,1 +1,27 @@
 Netflix-GPT
+-Header
+-Routing of App
+-Login in Form
+-Sign up Form
+-useRef Hook
+-Firebase setup
+-Deploying our app to production
+-Create Signup User Account
+-Implement Sign in API
+-Created Redux Store with userSlice
+-Implemented Sign out
+-Update profile
+-BugFix: Sign up user displaysName and profile picture update
+-BugFix: if the user is not logged in redirect /browse to login page and vice-versa
+-unsubscribed to the onAuthStateChanged callback
+-Add hardcoded values to the constants file
+-Register TMDB API & create an app & get access token
+-Get Data from TMDB now playing movies list API
+-Custom Hook for Now playing Movies
+-Create movieSlice
+-update store with movies Data
+-Planning for MainContainer & secondary contaiener
+-Fetch Data for trailer Video
+-Update store with Trailer Video Data
+-Embeded the youtube video and make it auto play and mute
+-Tailwind classes to make Main container look awesome
