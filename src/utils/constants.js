@@ -12,6 +12,6 @@ export const API_OPTIONS = {
   headers: {
     accept: "application/json",
     Authorization:
-      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4NWZjNWQ5ZmFjYjIzMjczYmZlZTJiZGVlMThhMGYwNiIsIm5iZiI6MTc4NjIxNDU5My42MjMwMDAxLCJzdWIiOiI2YTc3NzhjMTk1NjNlZGU5NTRhYWFmMTciLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.40E1Qmd3692gH-FOt3nEcz-iC12FzNVKCp4ya5j3jS0",
+      `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
   },
 };
