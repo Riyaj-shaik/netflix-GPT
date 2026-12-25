@@ -28,19 +28,10 @@ const Login = () => {
 
   const handleButtonClick = () => {
     // Validating input data
-    let message = "";
-    if (!isSignInForm) {
-      message = checkValidUser(name.current.value);
-      if (message) {
-        setErrorMessage(message);
-      } else {
-        message = checkValidData(email.current.value, password.current.value);
-        setErrorMessage(message);
-      }
-    } else {
-      message = checkValidData(email.current.value, password.current.value);
-      setErrorMessage(message);
-    }
+    const message =
+      (!isSignInForm && checkValidUser(name.current.value)) ||
+      checkValidData(email.current.value, password.current.value);
+    setErrorMessage(message);
 
     if (message !== "") {
       return;
@@ -53,9 +44,8 @@ const Login = () => {
         email.current.value,
         password.current.value,
       )
-        .then((userCredential) => {
+        .then(() => {
           // Signed up
-          const user = userCredential.user;
           updateProfile(auth.currentUser, {
             displayName: name.current.value,
             photoURL: USER_AVATAR,
@@ -77,9 +67,7 @@ const Login = () => {
             });
         })
         .catch((error) => {
-          const errorCode = error.code;
-          const errorMessage = error.message;
-          setErrorMessage(errorMessage);
+          setErrorMessage(error.message);
         });
     } else {
       // Sign In logic here
@@ -88,14 +76,8 @@ const Login = () => {
         email.current.value,
         password.current.value,
       )
-        .then((userCredential) => {
-          // Signed in
-          const user = userCredential.user;
-        })
         .catch((error) => {
-          const errorCode = error.code;
-          const errorMessage = error.message;
-          setErrorMessage(errorMessage);
+          setErrorMessage(error.message);
         });
     }
   };

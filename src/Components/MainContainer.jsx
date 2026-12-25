@@ -1,19 +1,22 @@
 import { useSelector } from "react-redux";
 import VideoBackground from "./VideoBackground";
 import VideoTitle from "./VideoTitle";
+import { MOVIE_ROWS } from "../utils/constants";
 
 const MainContainer = () => {
-  const movies = useSelector((store) => store.movies?.nowPlayingMovies);
-  if (!movies) {
-    return;
+  const { lists, selected } = useSelector((store) => store.movies);
+  // The clicked movie, or the first movie of the first row that has loaded
+  const firstLoaded = MOVIE_ROWS.find((row) => lists[row.category]?.length);
+  const movie = selected ?? lists[firstLoaded?.category]?.[0];
+
+  if (!movie) {
+    return <div className="h-screen bg-black" />;
   }
-  const mainMovie = movies[0];
-  const { original_title, overview, id } = mainMovie;
 
   return (
-    <div>
-      <VideoTitle title={original_title} overview={overview} />
-      <VideoBackground movieId={id} />
+    <div className="relative">
+      <VideoTitle title={movie.title} overview={movie.overview} />
+      <VideoBackground movie={movie} />
     </div>
   );
 };

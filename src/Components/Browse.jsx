@@ -1,10 +1,10 @@
 import Header from "./Header";
-import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
+import useMovieRows from "../hooks/useMovieRows";
 import MainContainer from "./MainContainer";
 import SecondaryContainer from "./SecondaryContainer";
 
 const Browse = () => {
-  useNowPlayingMovies();
+  useMovieRows();
 
   return (
     <div>

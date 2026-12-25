@@ -17,9 +17,8 @@ const Header = () => {
       .then(() => {
         // Sign-out successful.
       })
-      .catch((error) => {
-        // An error happened.
-        navigate("/error");
+      .catch(() => {
+        // Still signed in, so stay on this page.
       });
   };
 
@@ -46,7 +45,7 @@ const Header = () => {
     });
 
     return () => unsubscribe();
-  }, []);
+  }, [dispatch, navigate]);
 
   return (
     <div className="flex justify-between items-center px-4 py-6 bg-gradient-to-b from-black z-100 absolute w-screen">

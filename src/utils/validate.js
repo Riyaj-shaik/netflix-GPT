@@ -16,7 +16,7 @@ export const checkValidData = (email, password) => {
 
 export const checkValidUser = (name) => {
   //Validating name using regex
-  const nameRegex = /^[a-zA-Z]+$/.test(name);
+  const nameRegex = /^\p{L}[\p{L}\p{M} .'-]*$/u.test(name.trim());
   if (!nameRegex) {
     return "Invalid name";
   }
